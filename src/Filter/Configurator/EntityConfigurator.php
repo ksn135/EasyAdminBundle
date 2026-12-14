@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\FieldDto;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\FilterDto;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\EntityFilter;
+use EasyCorp\Bundle\EasyAdminBundle\Form\Type\CrudAutocompleteType;
 
 /**
  * @author Yonel Ceruto <yonelceruto@gmail.com>
@@ -54,7 +55,12 @@ final class EntityConfigurator implements FilterConfiguratorInterface
             $someJoinColumnsAreNullable = \count($doctrineMetadata->get('joinColumns')) !== $numberOfRequiredJoinColumns;
 
             if ($someJoinColumnsAreNullable) {
-                $filterDto->setFormTypeOptionIfNotSet('value_type_options.placeholder', 'label.form.empty_value');
+                // EntityType понимает placeholder; CrudAutocompleteType — через attr / defined option
+                if (CrudAutocompleteType::class === $filterDto->getFormTypeOption('value_type')) {
+                    $filterDto->setFormTypeOptionIfNotSet('value_type_options.attr.placeholder', 'label.form.empty_value');
+                } else {
+                    $filterDto->setFormTypeOptionIfNotSet('value_type_options.placeholder', 'label.form.empty_value');
+                }
             }
         }
     }

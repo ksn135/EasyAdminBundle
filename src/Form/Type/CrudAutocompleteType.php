@@ -44,8 +44,11 @@ class CrudAutocompleteType extends AbstractType implements DataMapperInterface
         // Only when explicitly set via setFormTypeOption — otherwise EntityType keeps
         // DoctrineType's default ChoiceList::label (a null default here would override it
         // and TomSelect would show "0").
-        $resolver->setDefined(['choice_label']);
+        // placeholder: EntityFilter/EntityConfigurator передаёт его как у EntityType;
+        // CrudAutocompleteSubscriber прокинет во внутренний EntityType.
+        $resolver->setDefined(['choice_label', 'placeholder']);
         $resolver->setAllowedTypes('choice_label', ['string', 'callable']);
+        $resolver->setAllowedTypes('placeholder', ['null', 'string', \Symfony\Contracts\Translation\TranslatableInterface::class]);
         $resolver->setRequired(['class']);
     }
 
