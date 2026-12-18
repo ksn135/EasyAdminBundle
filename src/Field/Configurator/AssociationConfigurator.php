@@ -156,6 +156,9 @@ final class AssociationConfigurator implements FieldConfiguratorInterface
                 ->generateUrl();
 
             $field->setFormTypeOption('attr.data-ea-autocomplete-endpoint-url', $autocompleteEndpointUrl);
+            // Remote autocomplete всегда нужен data-ea-widget (JS ищет только по нему).
+            // setCustomOptions([...]) в CRUD затирает OPTION_WIDGET — без этого select остаётся native.
+            $field->setFormTypeOption('attr.data-ea-widget', 'ea-autocomplete');
         } else {
             $field->setFormTypeOptionIfNotSet('query_builder', static function (EntityRepository $repository) use ($field) {
                 // TODO: should this use `createIndexQueryBuilder` instead, so we get the default ordering etc.?

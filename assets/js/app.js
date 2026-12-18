@@ -39,6 +39,8 @@ class App {
         this.#createTooltips();
 
         document.addEventListener('ea.collection.item-added', () => this.#createAutoCompleteFields());
+        // doc.js: доинициализация autocomplete после показа ранее скрытого поля (напр. Doc parent)
+        document.addEventListener('ea.autocomplete.init', () => this.#createAutoCompleteFields());
     }
 
     // When using tabs in forms, the selected tab is persisted (in the URL hash) so you
